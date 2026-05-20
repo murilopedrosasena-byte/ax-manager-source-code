@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MOs Premium V7 God Tier</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- SVG Diamond Sword -->
+<svg style="display:none;">
+  <symbol id="mc-sword-svg" viewBox="0 0 16 16">
+      <rect x="11" y="2" width="3" height="3" fill="#00f2fe"/>
+      <rect x="10" y="3" width="1" height="1" fill="#ffffff"/>
+      <rect x="9" y="4" width="2" height="2" fill="#00f2fe"/>
+      <rect x="8" y="5" width="2" height="2" fill="#00f2fe"/>
+      <rect x="7" y="6" width="2" height="2" fill="#00f2fe"/>
+      <rect x="6" y="7" width="2" height="2" fill="#00f2fe"/>
+      <rect x="5" y="8" width="2" height="2" fill="#00f2fe"/>
+      <rect x="4" y="9" width="3" height="1" fill="#8b5cf6"/>
+      <rect x="6" y="7" width="1" height="3" fill="#8b5cf6"/>
+      <rect x="3" y="11" width="2" height="2" fill="#4facfe"/>
+      <rect x="2" y="12" width="1" height="1" fill="#111111"/>
+  </symbol>
+</svg>
+
+<div id="splash">
+    <div class="splash-icon-wrapper"><svg class="mc-sword"><use href="#mc-sword-svg"></use></svg></div>
+    <div class="title-xl text-grad">MOs PREMIUM</div>
+    <div class="text-xs" style="margin-top:5px; letter-spacing:3px;">GOD TIER V7</div>
+    <div class="progress-bar-container"><div class="progress-bar" id="splash-progress"></div></div>
+    <div class="sys-log" id="sysLog">> Booting...</div>
+</div>
+
+<header class="header">
+    <div class="header-brand">
+        <svg class="header-sword"><use href="#mc-sword-svg"></use></svg>
+        <div class="title-md text-grad" style="text-transform:none">MOs V7 God Tier</div>
+    </div>
+</header>
+
+<div id="main-content">
+    
+    <!-- DASHBOARD & VIP -->
+    <div id="tab-vip" class="page active">
+        <div class="section-header"><div class="title-sm text-grad">System Health</div><div class="section-line"></div></div>
+        <div class="dashboard-grid">
+            <div class="dash-card glass">
+                <div class="dash-label">CPU Load</div>
+                <div class="dash-value text-grad" id="cpu-val">--%</div>
+                <div class="mini-chart" id="cpu-chart"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            </div>
+            <div class="dash-card glass">
+                <div class="dash-label">RAM Cache</div>
+                <div class="dash-value text-grad" id="ram-val">--%</div>
+                <div class="mini-chart" id="ram-chart"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top:40px;"><div class="title-sm text-grad">VIP Master Presets</div><div class="section-line"></div></div>
+        
+        <div class="preset-card glass active" onclick="applyPreset(this, 'BALANCED')">
+            <div class="preset-header"><div class="title-sm">Universal Balanced</div><ion-icon name="leaf"></ion-icon></div>
+            <div class="text-xs">Safe daily driver mode. Default Android behavior.</div>
+        </div>
+        <div class="preset-card glass" onclick="applyPreset(this, 'GOD_MODE')">
+            <div class="preset-header"><div class="title-sm">Ultra God Mode</div><ion-icon name="rocket"></ion-icon></div>
+            <div class="text-xs">Unlocks Vulkan pipelines, disables thermal throttling, max FPS.</div>
+            <div style="margin-top:8px"><span class="preset-tag">FPS Limit Breaker</span></div>
+        </div>
+        <div class="preset-card glass" onclick="applyPreset(this, 'ESPORTS')">
+            <div class="preset-header"><div class="title-sm">Zero-Ping eSports</div><ion-icon name="game-controller"></ion-icon></div>
+            <div class="text-xs">Prioritizes touch latency and network ping above all else.</div>
+            <div style="margin-top:8px"><span class="preset-tag">10ms Touch</span><span class="preset-tag">Cloudflare</span></div>
+        </div>
+        <div class="preset-card glass" onclick="applyPreset(this, 'RESCUE')">
+            <div class="preset-header"><div class="title-sm" style="color:#ff0055">Old Phone Resurrection</div><ion-icon name="medkit"></ion-icon></div>
+            <div class="text-xs">Turns off UI rendering and aggressively compacts RAM. Makes old phones blazing fast.</div>
+        </div>
+    </div>
+    
+    <!-- 5000+ MODULES WITH SAFE INJECT -->
+    <div id="tab-premium" class="page">
+        <div class="glass" style="padding: 20px; text-align: center; margin-bottom: 20px;">
+            <h3 class="text-grad" style="font-size:22px; font-weight:900; margin-bottom:8px;">💎 5000+ MODULES</h3>
+            <p style="color:var(--text-muted); font-size:12px; margin-bottom:15px;">Search and inject thousands of dynamically generated Android properties.</p>
+            <button id="injectBtn" class="btn-run" style="width:100%; padding:15px; font-size:14px; margin-bottom:15px; background:linear-gradient(90deg, #00f2fe, #4facfe); color:#000;" onclick="injectAllSafe()">🛡️ INJECT ALL SAFE MODULES</button>
+            <input type="text" class="search-bar" placeholder="Search (e.g., 'FPS', 'Battery', 'Renderer')..." onkeyup="handleSearch(this.value)">
+        </div>
+        <div class="tweak-list" id="titanDB"></div>
+    </div>
+
+    <!-- GAME SPOOFING (120FPS UNLOCK) -->
+    <div id="tab-spoof" class="page">
+        <div class="section-header"><div class="title-sm text-grad">Game Spoofing (Unlock FPS)</div><div class="section-line"></div></div>
+        <div class="text-xs" style="margin-bottom:16px;">Changes your device model to unlock 90/120 FPS in games like PUBG, Wild Rift, and CODM. (Requires Game Restart)</div>
+        
+        <div class="tweak-item glass-sm" onclick="applySpoof('iPad8,11', 'Apple')">
+            <div class="tweak-info"><div class="title-sm">iPad Pro 2021</div><div class="text-xs">Unlocks 90/120 FPS in most shooters.</div></div>
+            <button class="btn-run">SPOOF</button>
+        </div>
+        <div class="tweak-item glass-sm" style="margin-top:10px;" onclick="applySpoof('ASUS_I005DA', 'asus')">
+            <div class="tweak-info"><div class="title-sm">ROG Phone 5</div><div class="text-xs">Unlocks extreme frame rates in Android games.</div></div>
+            <button class="btn-run">SPOOF</button>
+        </div>
+        <div class="tweak-item glass-sm" style="margin-top:10px;" onclick="applySpoof('SM-G998B', 'samsung')">
+            <div class="tweak-info"><div class="title-sm">Galaxy S21 Ultra</div><div class="text-xs">High compatibility for standard 90 FPS.</div></div>
+            <button class="btn-run">SPOOF</button>
+        </div>
+    </div>
+
+    <!-- FUN & TOOLS -->
+    <div id="tab-fun" class="page">
+        <div class="section-header"><div class="title-sm text-grad">Fun & Tools</div><div class="section-line"></div></div>
+        
+        <div class="tweak-item glass-sm" onclick="applyFun('immersive')">
+            <div class="tweak-info"><div class="title-sm">Enable Immersive Mode</div><div class="text-xs">Hides the status and navigation bar.</div></div>
+            <button class="btn-run">APPLY</button>
+        </div>
+        <div class="tweak-item glass-sm" style="margin-top:10px;" onclick="applyFun('unimmersive')">
+            <div class="tweak-info"><div class="title-sm">Disable Immersive Mode</div><div class="text-xs">Restores normal screen behavior.</div></div>
+            <button class="btn-run">RESTORE</button>
+        </div>
+        
+        <div class="tweak-item glass-sm" style="margin-top:10px;" onclick="applyFun('battery100')">
+            <div class="tweak-info"><div class="title-sm">Fake Battery to 100%</div><div class="text-xs">Visually forces your battery to look full.</div></div>
+            <button class="btn-run">FAKE</button>
+        </div>
+        <div class="tweak-item glass-sm" style="margin-top:10px;" onclick="applyFun('batteryReset')">
+            <div class="tweak-info"><div class="title-sm">Restore Real Battery</div><div class="text-xs">Shows your actual battery percentage.</div></div>
+            <button class="btn-run">RESTORE</button>
+        </div>
+    </div>
+
+    <!-- TERMINAL LOGS & CUSTOM CMD -->
+    <div id="tab-logs" class="page">
+        <div class="section-header"><div class="title-sm text-grad">Live Hacker Terminal</div><div class="section-line"></div></div>
+        <div class="terminal-box glass" id="terminal-logs"></div>
+        <div style="display:flex; gap:10px; margin-top:15px; align-items:center;">
+            <input type="text" id="customCmd" class="search-bar" style="margin:0; flex:1;" placeholder="Type custom ADB command...">
+            <button class="btn-run" style="height:48px;" onclick="runCustomCmd()">RUN</button>
+        </div>
+    </div>
+    
+    <!-- ABOUT / CREDITS -->
+    <div id="tab-about" class="page">
+        <div class="section-header"><div class="title-sm text-grad">Developer Credits</div><div class="section-line"></div></div>
+        <div class="glass" style="padding: 30px 20px; text-align: center; margin-bottom: 20px;">
+            <div style="width: 80px; height: 80px; margin: 0 auto 15px; filter:drop-shadow(var(--glow));"><svg class="mc-sword"><use href="#mc-sword-svg"></use></svg></div>
+            <div class="title-xl text-grad">Murilo</div>
+            <div class="title-sm" style="color: var(--acc2); text-transform: uppercase; letter-spacing: 2px; margin-top: 5px;">Author / Creator</div>
+            <div class="text-xs" style="margin-top:5px; color:#fff;">[Jogominecraft1234]</div>
+        </div>
+        
+        <div class="glass-sm" style="padding:20px;">
+            <div class="title-md" style="margin-bottom:10px; color:var(--acc)">Philosophy</div>
+            <div class="text-xs" style="opacity:0.8; font-weight:600;">"100 Days of Coding realized. Breathing new life into old hardware, while pushing modern flagships to their quantum limits. Made by gamers, for gamers."</div>
+            
+            <div style="margin-top:20px; border-top:1px solid var(--glass-border); padding-top:15px;">
+                <div class="title-sm">System Engine</div>
+                <div class="text-xs" style="color:var(--acc); font-weight:bold;">Code & Logic by Gemini 3 Pro</div>
+            </div>
+            
+            <div style="margin-top:20px; border-top:1px solid var(--glass-border); padding-top:15px;">
+                <div class="title-sm">God Tier V7 Specs</div>
+                <div class="text-xs" style="color:var(--muted);">Procedural Engine: Active (5000+ Mods)<br>UI Audio: Native Math Synth (Fixed)<br>Tabs: 6 Scrollable Horizons</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTTOM NAV (SCROLLABLE) -->
+<nav class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('tab-vip', this)"><ion-icon name="star" class="nav-icon" style="color:#00f2fe"></ion-icon><div class="nav-label">VIP</div></div>
+    <div class="nav-item" onclick="switchTab('tab-premium', this)"><ion-icon name="diamond" class="nav-icon" style="color:#8b5cf6"></ion-icon><div class="nav-label">5000+</div></div>
+    <div class="nav-item" onclick="switchTab('tab-spoof', this)"><ion-icon name="game-controller" class="nav-icon" style="color:#ff0055"></ion-icon><div class="nav-label">Spoof</div></div>
+    <div class="nav-item" onclick="switchTab('tab-fun', this)"><ion-icon name="color-wand" class="nav-icon" style="color:#00ffaa"></ion-icon><div class="nav-label">Tools</div></div>
+    <div class="nav-item" onclick="switchTab('tab-logs', this)"><ion-icon name="terminal" class="nav-icon"></ion-icon><div class="nav-label">Terminal</div></div>
+    <div class="nav-item" onclick="switchTab('tab-about', this)"><ion-icon name="information-circle" class="nav-icon"></ion-icon><div class="nav-label">About</div></div>
+</nav>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
